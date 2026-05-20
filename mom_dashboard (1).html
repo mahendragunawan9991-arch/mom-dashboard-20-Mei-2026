@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MoM — Rapat Operasional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F7F6F2;
+    --surface: #FFFFFF;
+    --surface2: #F0EFE9;
+    --border: #E0DDD5;
+    --text: #1A1917;
+    --text-secondary: #6B6860;
+    --text-tertiary: #A09D97;
+    --blue: #185FA5;
+    --blue-bg: #E6F1FB;
+    --blue-text: #0C447C;
+    --green: #3B6D11;
+    --green-bg: #EAF3DE;
+    --green-text: #27500A;
+    --amber: #854F0B;
+    --amber-bg: #FAEEDA;
+    --amber-text: #633806;
+    --red: #A32D2D;
+    --red-bg: #FCEBEB;
+    --red-text: #791F1F;
+    --purple: #534AB7;
+    --purple-bg: #EEEDFE;
+    --purple-text: #3C3489;
+    --teal: #0F6E56;
+    --teal-bg: #E1F5EE;
+    --teal-text: #085041;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 2rem 1rem;
+  }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .header {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .header-chips {
+    display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap;
+  }
+  .chip {
+    font-size: 11px; font-weight: 500; padding: 4px 10px;
+    border-radius: 20px; letter-spacing: 0.02em;
+  }
+  .chip-blue { background: var(--blue-bg); color: var(--blue-text); }
+  .chip-green { background: var(--green-bg); color: var(--green-text); }
+  h1 {
+    font-size: 26px; font-weight: 600; color: var(--text);
+    line-height: 1.3; margin-bottom: 8px;
+  }
+  .meta {
+    display: flex; gap: 20px; flex-wrap: wrap;
+    font-size: 13px; color: var(--text-secondary);
+  }
+  .meta-item { display: flex; align-items: center; gap: 5px; }
+
+  /* Metrics */
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+    margin-bottom: 1.5rem;
+  }
+  .metric {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 16px;
+  }
+  .metric-label { font-size: 11px; color: var(--text-tertiary); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .metric-val { font-size: 26px; font-weight: 600; color: var(--text); }
+  .metric-sub { font-size: 11px; color: var(--text-secondary); margin-top: 3px; }
+
+  /* Summary */
+  .summary {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--purple);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+    margin-bottom: 1.5rem;
+  }
+  .summary-title {
+    font-size: 11px; font-weight: 600; color: var(--purple);
+    text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px;
+  }
+  .summary-text { font-size: 13.5px; color: var(--text); line-height: 1.75; }
+
+  /* Section */
+  .section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-bottom: 1rem;
+  }
+  .section-header {
+    display: flex; align-items: center; gap: 10px;
+    padding: 13px 18px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+  }
+  .section-icon {
+    width: 28px; height: 28px; border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; flex-shrink: 0;
+  }
+  .section-title { font-size: 14px; font-weight: 600; flex: 1; }
+  .section-body { padding: 16px 18px; }
+
+  /* Points */
+  .point {
+    display: flex; gap: 10px; align-items: flex-start;
+    margin-bottom: 10px; padding-bottom: 10px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .point:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+  .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    margin-top: 7px; flex-shrink: 0;
+  }
+  .dot-blue { background: #378ADD; }
+  .dot-amber { background: #BA7517; }
+  .dot-red { background: #E24B4A; }
+  .dot-green { background: #639922; }
+  .dot-purple { background: #7F77DD; }
+  .dot-teal { background: #1D9E75; }
+  .point-text { font-size: 13.5px; color: var(--text); line-height: 1.65; }
+  .point-text strong { font-weight: 600; }
+
+  /* Action Items */
+  .action-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    margin-bottom: 8px;
+    background: var(--surface2);
+  }
+  .action-item:last-child { margin-bottom: 0; }
+  .action-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; color: var(--text-tertiary);
+    min-width: 22px; padding-top: 2px;
+  }
+  .action-content { flex: 1; }
+  .action-title { font-size: 13.5px; font-weight: 500; margin-bottom: 3px; }
+  .action-owner { font-size: 12px; color: var(--text-secondary); }
+
+  /* Badges */
+  .badge {
+    font-size: 11px; font-weight: 500;
+    padding: 3px 9px; border-radius: 20px;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .badge-blue { background: var(--blue-bg); color: var(--blue-text); }
+  .badge-green { background: var(--green-bg); color: var(--green-text); }
+  .badge-amber { background: var(--amber-bg); color: var(--amber-text); }
+  .badge-red { background: var(--red-bg); color: var(--red-text); }
+  .badge-purple { background: var(--purple-bg); color: var(--purple-text); }
+  .badge-teal { background: var(--teal-bg); color: var(--teal-text); }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-tertiary);
+  }
+
+  @media (max-width: 500px) {
+    h1 { font-size: 20px; }
+    .metrics { grid-template-columns: 1fr 1fr; }
+    .action-item { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-chips">
+      <span class="chip chip-blue">📋 MoM</span>
+      <span class="chip chip-green">Internal Ops</span>
+    </div>
+    <h1>Rapat Operasional — Dashboard &amp; Lapangan</h1>
+    <div class="meta">
+      <div class="meta-item">📅 20 Mei 2026</div>
+      <div class="meta-item">👥 Finance Ops · Deploy · Maintenance · Manajer Ops</div>
+    </div>
+  </div>
+
+  <!-- Metrics -->
+  <div class="metrics">
+    <div class="metric">
+      <div class="metric-label">Topik Dibahas</div>
+      <div class="metric-val">5</div>
+      <div class="metric-sub">Agenda utama rapat</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Action Items</div>
+      <div class="metric-val">10</div>
+      <div class="metric-sub">Tindak lanjut</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Selisih Flazz</div>
+      <div class="metric-val">2.200</div>
+      <div class="metric-sub">Clear jam 17.00</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">SLA Deployment</div>
+      <div class="metric-val">7 HK</div>
+      <div class="metric-sub">Masih dalam SLA</div>
+    </div>
+  </div>
+
+  <!-- Kesimpulan -->
+  <div class="summary">
+    <div class="summary-title">✦ Kesimpulan Rapat</div>
+    <div class="summary-text">
+      Rapat membahas 5 topik utama: penyelesaian selisih Flazz di Finance Ops, kendala deployment Warisan Kopi yang masih dalam SLA, update routing JABODETABEK termasuk rencana kegiatan akhir bulan, kendala akses tim Maintenance di beberapa lokasi, serta pengumuman besar dari Manajer Ops bahwa seluruh kegiatan operasional (maintenance, WH, deploy, PM) akan berpindah dari Gsheet ke <strong>Dashboard terpusat</strong> yang mencakup telemetri mesin, stok opname, request equipment, monitoring kendaraan operasional, dan daily report WH — demi efisiensi seluruh tim.
+    </div>
+  </div>
+
+  <!-- Section 1: Finance Ops -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:var(--amber-bg);color:var(--amber)">📊</div>
+      <span class="section-title">Finance Ops</span>
+      <span class="badge badge-amber">Perlu tindak lanjut</span>
+    </div>
+    <div class="section-body">
+      <div class="point">
+        <div class="dot dot-green"></div>
+        <div class="point-text">Dashboard Finance Ops akan sangat membantu monitoring keuangan operasional Recharge.</div>
+      </div>
+      <div class="point">
+        <div class="dot dot-red"></div>
+        <div class="point-text">Ditemukan selisih Flazz sebesar <strong>Rp 2.200</strong> — data mencatat 14.500, Flazz hanya 12.300. Target clear jam 17.00.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 2: Warisan Kopi -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:var(--green-bg);color:var(--green)">🚚</div>
+      <span class="section-title">Deployment Warisan Kopi</span>
+      <span class="badge badge-green">Dalam SLA</span>
+    </div>
+    <div class="section-body">
+      <div class="point">
+        <div class="dot dot-amber"></div>
+        <div class="point-text">Kesalahan berasal dari sisi Marketing &amp; PKS yang belum clear.</div>
+      </div>
+      <div class="point">
+        <div class="dot dot-blue"></div>
+        <div class="point-text">SLA 7 hari kerja — kegiatan masih dalam batas SLA, tidak ada eskalasi diperlukan.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 3: Routing JABODETABEK -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:var(--blue-bg);color:var(--blue)">📍</div>
+      <span class="section-title">Routing JABODETABEK</span>
+      <span class="badge badge-blue">Update lapangan</span>
+    </div>
+    <div class="section-body">
+      <div class="point"><div class="dot dot-blue"></div><div class="point-text">Kegiatan deploy hari ini hingga Jumat masih kosong.</div></div>
+      <div class="point"><div class="dot dot-amber"></div><div class="point-text">Penarikan Minimelts menunggu kabar dari sales perihal posisi mesin.</div></div>
+      <div class="point"><div class="dot dot-amber"></div><div class="point-text">Penarikan TA WA – Baywalk Mall akan dilakukan saat ada request ke area Tangerang.</div></div>
+      <div class="point"><div class="dot dot-green"></div><div class="point-text">3 lokasi request survey sudah dilakukan, rencana masuk minggu ke-4 akhir bulan.</div></div>
+      <div class="point"><div class="dot dot-purple"></div><div class="point-text">Sabtu, 30 Mei: kegiatan akan diaktifkan jika jumlah deployment sedang banyak.</div></div>
+    </div>
+  </div>
+
+  <!-- Section 4: Maintenance -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:var(--red-bg);color:var(--red)">🔧</div>
+      <span class="section-title">Tim Maintenance</span>
+      <span class="badge badge-red">Ada kendala akses</span>
+    </div>
+    <div class="section-body">
+      <div class="point"><div class="dot dot-red"></div><div class="point-text">Mesin Recharge di Balai Kota: kendala akses masuk untuk pengecekan — mesin offline, posisi mesin perlu dikonfirmasi.</div></div>
+      <div class="point"><div class="dot dot-amber"></div><div class="point-text">TMII: H-1 sebelum kunjungan, PM wajib menginformasikan untuk meminta akses masuk.</div></div>
+      <div class="point"><div class="dot dot-amber"></div><div class="point-text">Transsnow World: sama — H-1 PM info dulu untuk minta akses.</div></div>
+    </div>
+  </div>
+
+  <!-- Section 5: Dashboard Baru -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:var(--purple-bg);color:var(--purple)">🖥</div>
+      <span class="section-title">Dashboard Baru — Manajer Operasional</span>
+      <span class="badge badge-purple">Inisiatif besar</span>
+    </div>
+    <div class="section-body">
+      <div class="point"><div class="dot dot-purple"></div><div class="point-text">Gsheet dihentikan penggunaannya karena load data berlebihan — diganti dashboard terpusat untuk tim Maintain, WH, Deploy, dan PM.</div></div>
+      <div class="point"><div class="dot dot-purple"></div><div class="point-text">Telemetri mesin Recharge (offline, bermasalah, dll) akan bisa dianalisa langsung dari dashboard.</div></div>
+      <div class="point"><div class="dot dot-blue"></div><div class="point-text">Stok opname mesin dilakukan dalam 1–2 hari: data fisik mesin di WH akan dimasukkan ke dashboard.</div></div>
+      <div class="point"><div class="dot dot-blue"></div><div class="point-text">Tim baru akan mendapat rules/knowledge mesin Recharge.</div></div>
+      <div class="point"><div class="dot dot-teal"></div><div class="point-text">Request equipment (replacement/relokasi) akan dikelola dari dashboard; tim WH bisa koreksi equipment jika ada miss dari sales.</div></div>
+      <div class="point"><div class="dot dot-teal"></div><div class="point-text">Uji KIR (6 bulan sekali) dan service mobil operasional (4 bulan sekali) akan terlihat di kalender summary dashboard.</div></div>
+      <div class="point"><div class="dot dot-green"></div><div class="point-text">Monitoring daily report WH: rules sudah diinformasikan oleh Mas Kevin.</div></div>
+    </div>
+  </div>
+
+  <!-- Action Items -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:var(--teal-bg);color:var(--teal)">✅</div>
+      <span class="section-title">Action Items</span>
+      <span class="badge badge-teal">10 item</span>
+    </div>
+    <div class="section-body">
+
+      <div class="action-item">
+        <div class="action-num">01</div>
+        <div class="action-content">
+          <div class="action-title">Selesaikan selisih Flazz Rp 2.200</div>
+          <div class="action-owner">Finance Ops · Target: jam 17.00</div>
+        </div>
+        <span class="badge badge-red">Urgent</span>
+      </div>
+
+      <div class="action-item">
+        <div class="action-num">02</div>
+        <div class="action-content">
+          <div class="action-title">Clear Marketing &amp; PKS untuk Warisan Kopi</div>
+          <div class="action-owner">Marketing / Tim PKS</div>
+        </div>
+        <span class="badge badge-amber">Follow up</span>
+      </div>
+
+      <div class="action-item">
+        <div class="action-num">03</div>
+        <div class="action-content">
+          <div class="action-title">Konfirmasi posisi mesin Minimelts ke sales</div>
+          <div class="action-owner">Sales / Deploy JABODETABEK</div>
+        </div>
+        <span class="badge badge-amber">Menunggu</span>
+      </div>
+
+      <div class="action-item">
+        <div class="action-num">04</div>
+        <div class="action-content">
+          <div class="action-title">Submit 3 lokasi survey ke jadwal minggu ke-4</div>
+          <div class="action-owner">Tim Deploy</div>
+        </div>
+        <span class="badge badge-green">On track</span>
+      </div>
+
+      <div class="action-item">
+        <div class="action-num">05</div>
+        <div class="action-content">
+          <div class="action-title">Konfirmasi akses &amp; posisi mesin Balai Kota</div>
+          <div class="action-owner">Tim Maintenance / PM</div>
+        </div>
+        <span class="badge badge-red">Perlu aksi</span>
+      </div>
+
+      <div class="action-item">
+        <div class="action-num">06</div>
+        <div class="action-content">
+          <div class="action-title">H-1 info PM untuk akses TMII &amp; Transsnow World</div>
+          <div class="action-owner">PM · SOP wajib</div>
+        </div>
+        <span class="badge badge-amber">SOP baru</span>
+      </div>
+
+      <div class="action-item">
+        <div class="action-num">07</div>
+        <div class="action-content">
+          <div class="action-title">Stok opname mesin Recharge (1–2 hari)</div>
+          <div class="action-owner">Tim WH</div>
+        </div>
+        <span class="badge badge-blue">Dijadwalkan</span>
+      </div>
+
+      <div class="action-item">
+        <div class="action-num">08</div>
+        <div class="action-content">
+          <div class="action-title">Buat rules knowledge mesin Recharge untuk tim baru</div>
+          <div class="action-owner">Manajer Ops</div>
+        </div>
+        <span class="badge badge-purple">Inisiatif</span>
+      </div>
+
+      <div class="action-item">
+        <div class="action-num">09</div>
+        <div class="action-content">
+          <div class="action-title">Input jadwal KIR &amp; service mobil ke dashboard kalender</div>
+          <div class="action-owner">Manajer Ops / Tim Admin</div>
+        </div>
+        <span class="badge badge-purple">Inisiatif</span>
+      </div>
+
+      <div class="action-item">
+        <div class="action-num">10</div>
+        <div class="action-content">
+          <div class="action-title">Pastikan rules daily report WH sudah dipahami semua pihak</div>
+          <div class="action-owner">Mas Kevin / Tim WH</div>
+        </div>
+        <span class="badge badge-green">Done — verifikasi</span>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer">
+    Dibuat oleh <strong style="color: var(--text-secondary);">Mahendra Gunawan</strong> &nbsp;·&nbsp; Rapat Operasional 20 Mei 2026
+  </div>
+
+</div>
+</body>
+</html>
